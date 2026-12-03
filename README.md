@@ -11,7 +11,7 @@ It is written in the [Agent Skills](https://docs.claude.com/en/docs/agents-and-t
 | [figma-to-html-prototype](https://github.com/rifqioe/figma-to-html-prototype) | A slide needs a device playing a flow and there is no prototype for it yet. The deck records the prototype to video. |
 | [architecture-to-simple-flow](https://github.com/rifqioe/architecture-to-simple-flow) | A "how it works" slide comes from an HLD, topology or architecture diagram, or the pipeline has more than about 8 parts. |
 
-Install all three together, as shown below. Without them the deck still works: it shows screenshots as stills and draws simple flows by hand, and it tells you which skill is missing.
+Install it from the marketplace (below) and the other two come with it. Without them the deck still works: it shows screenshots as stills and draws simple flows by hand, and it tells you which skill is missing.
 
 ## What it does
 
@@ -24,7 +24,24 @@ Install all three together, as shown below. Without them the deck still works: i
 
 ## Install
 
-### Claude Code
+### From the marketplace (recommended)
+
+This skill is in the [claude-skills](https://github.com/rifqioe/claude-skills) marketplace.
+
+Claude Code, inside a session:
+
+```
+/plugin marketplace add rifqioe/claude-skills
+/plugin install product-story-deck@claude-skills
+```
+
+Or in one step: `/plugin install product-story-deck --marketplace rifqioe/claude-skills`. It also installs figma-to-html-prototype and architecture-to-simple-flow.
+
+Claude apps (claude.ai, desktop): Customize > Plugins > Add > Add marketplace, enter `rifqioe/claude-skills`, then install `product-story-deck`.
+
+### Manual
+
+#### Claude Code
 
 All three skills at once, for all projects:
 
@@ -44,7 +61,7 @@ For one project only, pass the project's skills folder: `sh install.sh .claude/s
 
 Restart Claude Code, then ask for a product deck or call `/product-story-deck`.
 
-### Claude apps (claude.ai, desktop)
+#### Claude apps (claude.ai, desktop)
 
 Upload each of the three skills separately: download each repo as a ZIP (Code > Download ZIP), then add it under Settings > Capabilities > Skills.
 

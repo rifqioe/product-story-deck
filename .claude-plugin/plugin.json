@@ -1,0 +1,19 @@
+{
+  "name": "product-story-deck",
+  "version": "1.0.0",
+  "description": "Plan and build a product story deck in Slides: problem, concept, flow animations (general + detail, from HLDs via architecture-to-simple-flow), Figma prototypes (via figma-to-html-prototype) in device frames, scenario films, impact, next, roadmap. Use for any product, feature, AI assistant or flow presentation.",
+  "author": {
+    "name": "rifqioe",
+    "url": "https://github.com/rifqioe"
+  },
+  "homepage": "https://github.com/rifqioe/product-story-deck",
+  "repository": "https://github.com/rifqioe/product-story-deck",
+  "license": "MIT",
+  "keywords": [
+    "skill"
+  ],
+  "dependencies": [
+    "figma-to-html-prototype",
+    "architecture-to-simple-flow"
+  ]
+}

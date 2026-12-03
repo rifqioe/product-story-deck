@@ -16,12 +16,12 @@ This skill sits on top of the things below. Read them at the moment named, not b
 - **The `architecture-to-simple-flow` skill**, when needed: a "how it works" slide has to come from an HLD, topology, architecture, sequence or data-flow diagram, or the pipeline has more than about 8 components. It turns the diagram into a checked General + Detail flow; this skill puts that flow on the slide (Phase 3).
 - **The `artifact-emulator` skill**, if listed, for looking at finished slides. Otherwise the type's `viewer.md`.
 
-The two sub-skills are installed next to this one (`install.sh` / `install.ps1` in this skill's repo do it):
+The two sub-skills come with this one: installing `product-story-deck` from the `rifqioe/claude-skills` marketplace installs them as its dependencies (or `install.sh` / `install.ps1` in this skill's repo clones them next to it).
 
 - `figma-to-html-prototype`: https://github.com/rifqioe/figma-to-html-prototype
 - `architecture-to-simple-flow`: https://github.com/rifqioe/architecture-to-simple-flow
 
-If one is needed and the Skill tool does not list it, look for its `SKILL.md` in a sibling folder of this skill (`../figma-to-html-prototype/SKILL.md`, `../architecture-to-simple-flow/SKILL.md`) and follow it from there. If it is not there either, say so in the Phase 1 questions, give the link above, and offer the fallback from the table below (stills in the device frame, or a flow CONFIG written by hand for up to ~8 steps). Never imitate a missing sub-skill from memory.
+Installed as plugins, their names carry the plugin prefix: `figma-to-html-prototype:figma-to-html-prototype`, `architecture-to-simple-flow:architecture-to-simple-flow`. Call whichever form the Skill tool lists. If one is needed and the Skill tool lists neither form, look for its `SKILL.md` in a sibling folder of this skill (`../figma-to-html-prototype/SKILL.md`, `../architecture-to-simple-flow/SKILL.md`) and follow it from there. If it is not there either, say so in the Phase 1 questions, give the link above, and offer the fallback from the table below (stills in the device frame, or a flow CONFIG written by hand for up to ~8 steps). Never imitate a missing sub-skill from memory.
 
 ### When to call the other two skills
 
