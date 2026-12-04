@@ -1,0 +1,36 @@
+<section id="flow" class="dark foot" data-transition="fade">
+<div class="phone-ring"></div>
+<img class="phone-screen" src="/_blob/66e9c9b91aef46c7a576067d226f2a13" data-video="/_blob/c4b3b93b887de0502e7cdf88ab884e88" alt="The search journey on the phone, in step with the flow: typing, spelling fixed, intent chips, then results">
+<x-embed style="position:absolute; left:480px; top:300px; width:1312px; height:640px"><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas><script>
+const S=[['START','App','Customer types',[],'#e8e6ea'],['STEP 1','Entry','Checks who asks',['Kong Gateway','WAF · OAuth2'],'#FF5A4E'],['STEP 2','Clean','Fix the spelling',['Atlas','cache'],'#FF5A4E'],['STEP 3','Understand','Intent + meaning',['Gemini Flash','embedding'],'#FF5A4E'],['STEP 4','Route','Short or long?',['short: hybrid'],'#FF5A4E'],['STEP 5','Find','Words + meaning',['OpenSearch','BM25 · k-NN'],'#FF5A4E'],['STEP 6','Rank','Best first',['RRF · LTR'],'#FF5A4E'],['STEP 7','Check','Good enough?',[],'#FF5A4E'],['RESULT','Results','Packages + help',[],'#e8e6ea']];
+const BR=[[2,4,'cached: skip LLM','#F5A524'],[7,3,'rephrase x1','#F5A524']];
+const COLS=5,S0=.8,ST=1.4,HOLD=3.6,SC=1,F='"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const c=document.getElementById('c'),x=c.getContext('2d'),M=Math;let W,H,D;
+function rs(){D=M.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D}rs();addEventListener('resize',rs);
+const cl=(v,a=0,b=1)=>M.max(a,M.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),B=t=>t<=0?0:1+2.7*M.pow(t-1,3)+1.7*M.pow(t-1,2);
+const N=S.length,st=j=>S0+j*ST,TE=st(N),TOT=TE+HOLD;
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
+function T(s,X,Y,z,col,wt=600,al='center'){x.font=wt+' '+z+'px '+F;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y)}
+function chip(X,Y,s,z,bg,fg,a){if(a<=0)return;x.save();x.globalAlpha*=cl(a);x.font='600 '+z+'px '+F;const w=x.measureText(s).width+z*1.4,h=z*1.9;rr(X-w/2,Y-h/2,w,h,h/2);x.fillStyle=bg;x.fill();T(s,X,Y+1,z,fg);x.restore()}
+function lay(){const rows=M.ceil(N/COLS),CW=W/COLS,rh=H/rows,n=[];for(let j=0;j<N;j++){const r=M.floor(j/COLS),k=j%COLS,c=r%2?COLS-1-k:k;n.push({x:c*CW+CW/2,y:r*rh+rh*.42})}return n}
+function draw(t){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.scale(SC,SC);const n=lay(),done=t>=TE?N-1:M.max(0,M.floor((t-S0)/ST));
+ x.lineCap='round';for(let j=1;j<N;j++){const a=n[j-1],b=n[j];x.strokeStyle=j<=done?'#FF5A4E':'#3A3546';x.lineWidth=6;x.beginPath();x.moveTo(a.x,a.y);if(a.y!=b.y){const mx=a.x>W/2?W-24:24;x.lineTo(mx,a.y);x.lineTo(mx,b.y)}x.lineTo(b.x,b.y);x.stroke()}
+ BR.forEach(([f,to,l,col])=>{const a=seg(t,st(f)+.9,st(f)+1.5);if(a<=0)return;const p=n[f],q=n[to],same=p.y==q.y,y=p.y-24,x0=same?p.x+22:p.x,y0=same?y:p.y-30,x1=same?q.x-26:q.x,y1=same?y:q.y+122;
+  x.save();x.globalAlpha=a;x.setLineDash([9,8]);x.strokeStyle=x.fillStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();
+  const an=M.atan2(y1-y0,x1-x0);x.setLineDash([]);x.beginPath();x.moveTo(x1+8*M.cos(an),y1+8*M.sin(an));x.lineTo(x1-8*M.cos(an-.6),y1-8*M.sin(an-.6));x.lineTo(x1-8*M.cos(an+.6),y1-8*M.sin(an+.6));x.fill();x.restore();
+  const nx=n[f+(to>f?1:-1)];chip(same?(p.x+nx.x)/2:(x0+x1)/2,same?y:(y0+y1)/2,l,24,col,'#16141D',a)});
+ S.forEach(([tg,nm,ln,ch,ac],j)=>{const p=n[j],lit=t>=st(j),pop=B(seg(t,st(j),st(j)+.5));
+  x.fillStyle=lit?ac:'#3A3546';x.beginPath();x.arc(p.x,p.y,lit?16+4*M.sin(M.PI*seg(t,st(j),st(j)+.4)):12,0,7);x.fill();
+  T(tg,p.x,p.y+40,24,lit?'#FF8A80':'#6E6880',700);T(nm,p.x,p.y+74,32,lit?'#F7F5F2':'#8E89A0',700);T(ln,p.x,p.y+108,24,lit?'#C9C5D3':'#6E6880',400);
+  ch.forEach((s,i)=>chip(p.x,p.y-70-i*48,s,24,'#2A2635','#E6E1F5',pop*seg(t,st(j)+.3+i*.25,st(j)+.6+i*.25)*3))});
+ const fo=seg(t,TOT-.6,TOT);if(fo>0){x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,'+fo+')';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}}
+window.draw=draw;window.TOT=TOT;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=null;
+function fr(ms){if(t0===null)t0=ms;draw(((ms-t0)/1000)%TOT);requestAnimationFrame(fr)}
+if(window.__FROZEN!==undefined)draw(window.__FROZEN);else if(RM)draw(TE+1);else requestAnimationFrame(fr);
+</script></x-embed>
+<p class="eyebrow in" style="--i:0">How it works</p>
+<h2 class="title in" style="--i:1">From typed words to the right package</h2>
+<p class="source">Source: Shop Search HLD v3, request path (fictional), simplified with architecture-to-simple-flow</p>
+<aside>Read the flow left to right, then the second row right to left. Start: the customer types in the app. Step 1, Entry: Kong Gateway checks who is asking (WAF and OAuth2). Step 2, Clean: Atlas, the search engine, fixes the spelling, and a cached query skips the language model and goes straight to step 4. Step 3, Understand: Gemini Flash works out the intent (night, streaming, low price) and turns the query into a meaning vector. Step 4, Route: short queries under four words use hybrid search. Step 5, Find: OpenSearch searches by keyword (BM25) and by meaning (k-NN). Step 6, Rank: the ranker fuses both lists (RRF) and orders them with a learning-to-rank model. Step 7, Check: if the best score is under the quality threshold, the query is rephrased once and goes back to step 3. Result: packages and help on one screen. The phone plays in step: spelling fixed at step 2, intent chips at step 3, results when the line reaches Result. Not on the main path: the package catalog that keeps the index fresh, nightly training from clicks, help articles and the chat assistant. Source: Shop Search HLD v3 (fictional), via the architecture-to-simple-flow example spec.</aside>
+</section>

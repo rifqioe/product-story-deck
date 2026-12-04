@@ -71,6 +71,16 @@ Upload each of the three skills separately: download each repo as a ZIP (Code > 
 - https://github.com/rifqioe/figma-to-html-prototype
 - https://github.com/rifqioe/architecture-to-simple-flow
 
+## Example
+
+A full run for a fictional product, ShopApp Smart Search: 8 slides from a one-page brief, an HLD and phone screens. The flow slide plays the request path step by step while the phone plays the same search in sync.
+
+![Flow slide: the flow animation and the phone play in sync](examples/shopapp-search/images/flow-slide.gif)
+
+![All eight slides](examples/shopapp-search/images/all-slides.png)
+
+What went in, what came out and every slide: [examples/shopapp-search](examples/shopapp-search).
+
 ## How to use
 
 ### Where it runs

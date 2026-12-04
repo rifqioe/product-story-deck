@@ -1,0 +1,142 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ShopApp Smart Search - prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<!--
+  Fictional product, screens drawn in HTML for the product-story-deck example (there is no Figma file).
+  The demo is a pure function of time: render(t) draws second t of the 17.0 s loop, so a recording is exact.
+  Timing matches the flow slide: typing 0.8-2.0 s, spelling fix 3.6 s, understanding 5.0 s, search 7.8 s,
+  results 12.0 s (the flow reaches RESULT), hold to 17.0 s.
+  ?old shows the old search (no results) for the problem slide. ?t=12.5 freezes one moment.
+-->
+<style>
+  :root { --ink: #17151f; --ink2: #6b6779; --line: #e8e5ee; --coral: #ff5a4e; --coral-soft: #ffe9e6; --violet: #6d5ce8; --violet-soft: #eeebff; --bg: #f7f5f2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e6f0; font-family: "DM Sans", Arial, sans-serif; color: var(--ink); }
+  body { display: flex; justify-content: center; padding: 16px; }
+  .phone { position: relative; width: 375px; height: 812px; border-radius: 40px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 9px #141518, 0 24px 60px rgba(25, 20, 40, .28); }
+  body.rec { padding: 0; background: transparent; }
+  body.rec .phone { border-radius: 0; box-shadow: none; }
+  .status { position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0; font-size: 14px; font-weight: 600; }
+  .layer { position: absolute; inset: 48px 0 0 0; transition: none; }
+  .hdr { padding: 14px 20px 10px; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--coral); color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  .brand { font-size: 20px; font-weight: 700; }
+  .field { margin: 6px 20px 0; height: 50px; border-radius: 25px; background: #fff; border: 1.5px solid var(--line); display: flex; align-items: center; padding: 0 16px; gap: 10px; font-size: 16px; }
+  .field.focus { border-color: var(--coral); box-shadow: 0 0 0 4px var(--coral-soft); }
+  .field .ph { color: #a09cae; }
+  .caret { display: inline-block; width: 2px; height: 20px; background: var(--coral); vertical-align: -4px; margin-left: 1px; }
+  .go { margin-left: auto; width: 34px; height: 34px; border-radius: 17px; background: var(--coral); display: flex; align-items: center; justify-content: center; flex: none; }
+  .hello { margin: 22px 20px 12px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .tiles { margin: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { background: #fff; border-radius: 18px; padding: 16px; height: 118px; border: 1px solid var(--line); }
+  .tile b { display: block; font-size: 16px; margin-top: 18px; }
+  .tile span { font-size: 13px; color: var(--ink2); }
+  .dot { width: 28px; height: 28px; border-radius: 9px; }
+  .fix { margin: 14px 20px 0; font-size: 14px; color: var(--ink2); }
+  .fix b { color: var(--ink); }
+  .chips { margin: 10px 20px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 14px; background: var(--violet-soft); color: var(--violet); }
+  .sec { margin: 18px 20px 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+  .card { margin: 0 20px 10px; background: #fff; border-radius: 18px; border: 1px solid var(--line); padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .card .t { font-size: 16px; font-weight: 700; }
+  .card .s { font-size: 13px; color: var(--ink2); margin-top: 2px; }
+  .price { margin-left: auto; font-size: 16px; font-weight: 700; color: var(--coral); white-space: nowrap; }
+  .best { font-size: 11px; font-weight: 700; color: #fff; background: var(--coral); border-radius: 8px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  .skel { margin: 0 20px 10px; height: 70px; border-radius: 18px; background: linear-gradient(90deg, #efedf2, #f7f6f9, #efedf2); }
+  .help { margin: 0 20px; background: var(--violet-soft); border-radius: 18px; padding: 14px 16px; }
+  .help .t { font-size: 15px; font-weight: 700; color: var(--violet); }
+  .help .s { font-size: 13px; color: #4b4560; margin-top: 2px; }
+  .ask { margin: 14px 20px 0; height: 50px; border-radius: 25px; border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; background: #fff; }
+  .spin { margin: 26px auto 0; width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--coral-soft); border-top-color: var(--coral); }
+  .empty { margin: 70px 30px 0; text-align: center; }
+  .empty .big { font-size: 20px; font-weight: 700; margin-top: 18px; }
+  .empty .s { font-size: 15px; color: var(--ink2); margin-top: 8px; line-height: 1.4; }
+  .care { margin: 26px auto 0; width: 210px; height: 48px; border-radius: 24px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .tap { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255, 90, 78, .32); pointer-events: none; }
+  .note { position: fixed; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 11px; color: #8a8598; }
+  body.rec .note { display: none; }
+</style>
+
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+  <div class="layer" id="home">
+    <div class="hdr"><div class="logo">S</div><div class="brand">ShopApp</div></div>
+    <div class="field" id="hfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b6779" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="ph">Search packages or help</span></div>
+    <div class="hello">What do you need<br>today?</div>
+    <div class="tiles">
+      <div class="tile"><div class="dot" style="background:var(--coral-soft)"></div><b>Data</b><span>Packages</span></div>
+      <div class="tile"><div class="dot" style="background:var(--violet-soft)"></div><b>Streaming</b><span>Video passes</span></div>
+      <div class="tile"><div class="dot" style="background:#e3f4ec"></div><b>Calls</b><span>Minutes</span></div>
+      <div class="tile"><div class="dot" style="background:#fff1d6"></div><b>Help</b><span>Questions</span></div>
+    </div>
+  </div>
+  <div class="layer" id="search">
+    <div class="hdr"><div class="logo">S</div><div class="brand">Search</div></div>
+    <div class="field focus"><span id="q"></span><span class="caret" id="caret"></span>
+      <div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div></div>
+    <div class="fix" id="fix">Showing results for <b>cheap night data for streaming</b></div>
+    <div class="chips" id="chips"><span class="chip">Night</span><span class="chip">Streaming</span><span class="chip">Low price</span></div>
+    <div class="spin" id="spin"></div>
+    <div id="skels"><div class="sec">Packages</div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div id="results">
+      <div class="sec">Packages</div>
+      <div class="card"><div><div class="t">Night Stream 30 GB<span class="best">Best match</span></div><div class="s">00:00-06:00 · 7 days</div></div><div class="price">$3</div></div>
+      <div class="card"><div><div class="t">Stream Pass 15 GB</div><div class="s">Video apps · 30 days</div></div><div class="price">$5</div></div>
+      <div class="card"><div><div class="t">Daily Lite 2 GB</div><div class="s">Every day · 7 days</div></div><div class="price">$2</div></div>
+      <div class="sec">Help</div>
+      <div class="help"><div class="t">How night data works</div><div class="s">When it starts, and what counts as night</div></div>
+      <div class="ask">Ask chat about this</div>
+    </div>
+  </div>
+  <div class="layer" id="old">
+    <div class="hdr"><div class="logo">S</div><div class="brand">Search</div></div>
+    <div class="field focus"><span>cheep nite data</span>
+      <div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div></div>
+    <div class="empty">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#a09cae" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.5 8.5l5 5M13.5 8.5l-5 5"/></svg>
+      <div class="big">No results for “cheep nite data”</div>
+      <div class="s">Check the spelling or try other words.</div>
+      <div class="care">Contact care</div>
+    </div>
+  </div>
+  <div class="tap" id="tap"></div>
+</div>
+<p class="note">Prototype of a fictional product. Screens drawn for the example, packages and prices are examples only.</p>
+
+<script>
+const TOT = 17.0, Q = 'cheep nite data for streaming';
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function vis(el, a, rise = 0) { el.style.opacity = a; el.style.transform = rise ? `translateY(${(1 - a) * rise}px)` : ''; el.style.display = a <= 0 ? 'none' : ''; }
+function tap(x, y, t, t0) { const k = seg(t, t0, t0 + .55); const el = $('tap'); if (k <= 0 || k >= 1) { el.style.opacity = 0; return; } el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = 1 - k; el.style.transform = `scale(${.4 + 1.1 * k})`; }
+
+function render(t) {
+  if (new URLSearchParams(location.search).has('old')) { vis($('home'), 0); vis($('search'), 0); vis($('old'), 1); $('tap').style.opacity = 0; return; }
+  vis($('old'), 0);
+  const inSearch = t >= .65;
+  vis($('home'), inSearch ? 0 : 1); vis($('search'), inSearch ? 1 : 0);
+  tap(188, 136, t, .4);                                               // tap the search bar
+  const n = Math.round(Q.length * seg(t, .8, 2.0));                   // typing 0.8-2.0 s
+  const typed = t >= 3.6 ? 'cheap night data for streaming' : Q.slice(0, n);
+  $('q').textContent = typed;
+  $('caret').style.opacity = t < 2.1 && Math.floor(t * 2.5) % 2 === 0 ? 1 : (t < 2.1 ? .2 : 0);
+  tap(330, 136, t, 2.05);                                             // tap search
+  vis($('fix'), seg(t, 3.6, 4.0), 8);                                 // spelling fixed (flow step 2)
+  vis($('chips'), seg(t, 5.0, 5.4), 8);                               // intent understood (step 3)
+  vis($('spin'), t >= 2.2 && t < 7.8 ? 1 : 0);
+  $('spin').style.transform = `rotate(${t * 400}deg)`;
+  vis($('skels'), t >= 7.8 && t < 12.0 ? seg(t, 7.8, 8.1) : 0);       // searching (step 5-7)
+  const r = seg(t, 12.0, 12.45);                                      // results at RESULT
+  vis($('results'), r, 14);
+}
+
+const params = new URLSearchParams(location.search);
+if (params.has('rec')) document.body.classList.add('rec');
+window.render = render;
+if (params.has('t')) render(+params.get('t'));
+else if (!params.has('rec')) { const t0 = performance.now(); (function loop(now) { render(((now - t0) / 1000) % TOT); requestAnimationFrame(loop); })(t0); }
+else render(0);
+</script>
